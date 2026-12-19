@@ -35,7 +35,8 @@ OBJECTDIR=${CND_BUILDDIR}/${CND_CONF}/${CND_PLATFORM}
 
 # Object Files
 OBJECTFILES= \
-	${OBJECTDIR}/main.o
+	${OBJECTDIR}/_ext/b9f0b59f/Battleship_V9.o \
+	${OBJECTDIR}/_ext/b9f0b59f/ShipInfo.o
 
 
 # C Compiler Flags
@@ -62,10 +63,15 @@ ${CND_DISTDIR}/${CND_CONF}/${CND_PLATFORM}/battleshipv2: ${OBJECTFILES}
 	${MKDIR} -p ${CND_DISTDIR}/${CND_CONF}/${CND_PLATFORM}
 	${LINK.cc} -o ${CND_DISTDIR}/${CND_CONF}/${CND_PLATFORM}/battleshipv2 ${OBJECTFILES} ${LDLIBSOPTIONS}
 
-${OBJECTDIR}/main.o: main.cpp
-	${MKDIR} -p ${OBJECTDIR}
+${OBJECTDIR}/_ext/b9f0b59f/Battleship_V9.o: ../Battleship_V9/Battleship_V9.cpp
+	${MKDIR} -p ${OBJECTDIR}/_ext/b9f0b59f
 	${RM} "$@.d"
-	$(COMPILE.cc) -O2 -MMD -MP -MF "$@.d" -o ${OBJECTDIR}/main.o main.cpp
+	$(COMPILE.cc) -O2 -MMD -MP -MF "$@.d" -o ${OBJECTDIR}/_ext/b9f0b59f/Battleship_V9.o ../Battleship_V9/Battleship_V9.cpp
+
+${OBJECTDIR}/_ext/b9f0b59f/ShipInfo.o: ../Battleship_V9/ShipInfo.cpp
+	${MKDIR} -p ${OBJECTDIR}/_ext/b9f0b59f
+	${RM} "$@.d"
+	$(COMPILE.cc) -O2 -MMD -MP -MF "$@.d" -o ${OBJECTDIR}/_ext/b9f0b59f/ShipInfo.o ../Battleship_V9/ShipInfo.cpp
 
 # Subprojects
 .build-subprojects:
