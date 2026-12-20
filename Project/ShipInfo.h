@@ -2,6 +2,7 @@
 #define SHIPINFO_H
 
 #include <string>
+#include <iostream>
 
 class ShipInfo
 {
@@ -13,6 +14,7 @@ private:
 public:
     ShipInfo();
     ShipInfo(const std::string &shipName, int shipSize);
+    ShipInfo(const ShipInfo &other);
     ~ShipInfo();
 
     const std::string &getName() const { return name; }
@@ -21,6 +23,10 @@ public:
 
     void addHit();
     bool isSunk() const;
+
+    ShipInfo &operator=(const ShipInfo &other);
+    ShipInfo &operator++();
+    friend std::ostream &operator<<(std::ostream &out, const ShipInfo &ship);
 };
 
 #endif
